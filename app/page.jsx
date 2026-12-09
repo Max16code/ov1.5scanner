@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 const LEAGUES = [
   { key: 'hot40', label: 'H🔥T 40', bg: 'linear-gradient(135deg, rgba(250,180,30,0.85), rgba(200,120,0,0.7))', border: 'rgba(255,200,80,0.6)', shadow: '0 4px 24px rgba(250,180,30,0.5)', text: '#fff' },
+  { key: 'h-percent', label: 'H% · 79+', bg: 'linear-gradient(135deg, rgba(16,185,129,0.75), rgba(4,120,87,0.6))', border: 'rgba(110,231,183,0.5)', shadow: '0 4px 24px rgba(16,185,129,0.35)', text: '#fff' },
   { key: 'eng-pl', label: 'Premier League', imgSrc: '/logos/pl.svg', bg: 'linear-gradient(135deg, rgba(168,85,247,0.65), rgba(88,28,135,0.55))', border: 'rgba(216,180,254,0.5)', shadow: '0 4px 24px rgba(168,85,247,0.35)', text: '#fff' },
   { key: 'eng-champ', label: 'Championship', imgSrc: '/logos/champ.webp', bg: 'linear-gradient(135deg, rgba(212,175,55,0.75), rgba(133,100,20,0.6))', border: 'rgba(212,175,55,0.6)', shadow: '0 4px 24px rgba(212,175,55,0.4)', text: '#fff' },
   { key: 'ita-serie-a', label: 'Serie A', imgSrc: '/logos/seriea.webp', bg: 'linear-gradient(135deg, rgba(59,130,246,0.65), rgba(30,64,175,0.55))', border: 'rgba(147,197,253,0.5)', shadow: '0 4px 24px rgba(59,130,246,0.35)', text: '#fff' },
@@ -165,7 +166,13 @@ export default function Home() {
           {LEAGUES.filter((lg) => lg.key !== 'hot40' || market === 'over15').map((lg) => (
             <button
               key={lg.key}
-              onClick={() => runScan([lg.key])}
+              onClick={() => {
+                if (lg.key === 'h-percent') {
+                  window.location.href = '/h-percent';
+                  return;
+                }
+                runScan([lg.key]);
+              }}
               disabled={loading}
               style={{
                 padding: '0.5rem 1.25rem 0.5rem 0.75rem',
@@ -206,14 +213,14 @@ export default function Home() {
         )}
 
         {loading && (
-  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '4rem 1rem', gap: '1rem' }}>
-    <Spinner />
-    <p style={{ color: '#9ca3af', fontSize: '0.875rem', fontWeight: 500 }}>Computing…</p>
-    <p style={{ color: '#4b5563', fontSize: '0.75rem' }}>Analysing fixtures, form and expected goals</p>
-  </div>
-)}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '4rem 1rem', gap: '1rem' }}>
+            <Spinner />
+            <p style={{ color: '#9ca3af', fontSize: '0.875rem', fontWeight: 500 }}>Computing…</p>
+            <p style={{ color: '#4b5563', fontSize: '0.75rem' }}>Analysing fixtures, form and expected goals</p>
+          </div>
+        )}
 
-{!loading && data && data.results.length === 0 && (
+        {!loading && data && data.results.length === 0 && (
           <p style={{ color: '#9ca3af', fontSize: '0.875rem' }}>No fixtures met the threshold in this date range.</p>
         )}
 

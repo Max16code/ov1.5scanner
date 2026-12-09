@@ -135,11 +135,13 @@ function finalDedup(scored) {
 export async function POST(request) {
   let selectedLeagues = null;
   let bodyFrom = null, bodyTo = null;
+  let bodyLog = true;
   try {
     const body = await request.json();
     if (Array.isArray(body?.leagues) && body.leagues.length > 0) selectedLeagues = body.leagues;
     if (typeof body?.from === 'string') bodyFrom = body.from;
     if (typeof body?.to === 'string') bodyTo = body.to;
+    if (body?.log === false) bodyLog = false;
   } catch {}
 
   const { from, to } = sanitizeRange(bodyFrom, bodyTo);
@@ -221,16 +223,32 @@ export async function POST(request) {
   );
   const deduped = finalDedup(sortedByProvider);
 
-  const top = deduped
+  // FILTER BY MINIMUM THRESHOLD FIRST
+  const aboveThreshold = deduped
     .filter((s) => s.score >= 55)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 20);
+    .sort((a, b) => b.score - a.score);
 
-  try {
-    const trackResult = await logPicks(top, 'over15');
-    console.log('scan tracked:', trackResult.inserted, 'inserted,', trackResult.skipped, 'skipped');
-  } catch (e) {
-    console.error('scan tracking failed:', e.message);
+  // LEAGUE QUOTA: Take the top 10 from each league to ensure representation
+  const perLeague = new Map();
+  for (const fx of aboveThreshold) {
+    const lg = fx.leagueName || 'Unknown';
+    if (!perLeague.has(lg)) perLeague.set(lg, []);
+    if (perLeague.get(lg).length < 10) {
+      perLeague.get(lg).push(fx);
+    }
+  }
+  
+  const top = Array.from(perLeague.values()).flat();
+
+  if (bodyLog) {
+    try {
+      const trackResult = await logPicks(top, 'over15');
+      console.log('scan tracked:', trackResult.inserted, 'inserted,', trackResult.skipped, 'skipped');
+    } catch (e) {
+      console.error('scan tracking failed:', e.message);
+    }
+  } else {
+    console.log('scan view-only (log=false) - picks not tracked');
   }
 
   return NextResponse.json({
@@ -238,6 +256,7 @@ export async function POST(request) {
     dateRange: { from, to },
     leaguesScanned: selectedLeagues ?? 'all',
     totalFixtures: allFixtures.length,
+    logged: bodyLog,
     results: top,
   });
 }
