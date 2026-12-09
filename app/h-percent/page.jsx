@@ -168,7 +168,7 @@ export default function HPercentPage() {
                         <td style={{ padding: '0.75rem 0.5rem' }}><div style={{ fontWeight: 500 }}>{r.homeTeamName}</div><div style={{ color: '#9ca3af', fontSize: '0.75rem', marginTop: '0.125rem' }}>vs {r.awayTeamName}</div></td>
                         <td style={{ padding: '0.75rem 0.5rem', color: '#9ca3af' }}>{r.leagueName}</td>
                         <td style={{ padding: '0.75rem 0.5rem', color: '#9ca3af', whiteSpace: 'nowrap' }}>{new Date(r.kickoff).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</td>
-                        <td style={{ padding: '0.75rem 0.5rem', textAlign: 'right' }}><span style={{ fontWeight: 'bold' }}>{r.score}%</span></td>
+                        <td style={{ padding: '0.75rem 0.5rem', textAlign: 'right' }}><span style={{ fontWeight: 'bold' }}>{r.score}%{r.score >= 86 ? ' 🔥' : ''}</span></td>
                         <td style={{ padding: '0.75rem 0.5rem', fontSize: '0.75rem', color: '#9ca3af' }}>{r.reasons.join(' · ')}</td>
                       </tr>
                     );
