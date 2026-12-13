@@ -9,7 +9,6 @@ const LEAGUE_LABELS = {
   'esp-liga': 'La Liga',
   'de-1': 'Bundesliga',
   'ucl': 'Champions League',
-  'nl-eredivisie': 'Eredivisie',
   'pt-primeira': 'Primeira Liga',
   'fr-1': 'Ligue 1',
 };

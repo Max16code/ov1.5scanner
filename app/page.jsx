@@ -11,7 +11,6 @@ const LEAGUES = [
   { key: 'esp-liga', label: 'La Liga', imgSrc: '/logos/laliga.webp', bg: 'linear-gradient(135deg, rgba(255,75,68,0.75), rgba(127,29,29,0.6))', border: 'rgba(255,75,68,0.6)', shadow: '0 4px 24px rgba(255,75,68,0.4)', text: '#fff' },
   { key: 'de-1', label: 'Bundesliga', imgSrc: '/logos/bundesliga.svg', bg: 'linear-gradient(135deg, rgba(210,5,21,0.75), rgba(142,9,2,0.6))', border: 'rgba(210,5,21,0.6)', shadow: '0 4px 24px rgba(210,5,21,0.4)', text: '#fff' },
   { key: 'ucl', label: 'Champions League', imgSrc: '/logos/ucl.png', bg: 'linear-gradient(135deg, rgba(14,30,91,0.8), rgba(5,15,45,0.7))', border: 'rgba(120,160,255,0.5)', shadow: '0 4px 24px rgba(14,30,91,0.5)', text: '#fff' },
-  { key: 'nl-eredivisie', label: 'Eredivisie', imgSrc: '/logos/eredivisie.png', bg: 'linear-gradient(135deg, rgba(255,107,0,0.75), rgba(180,60,0,0.6))', border: 'rgba(255,140,60,0.6)', shadow: '0 4px 24px rgba(255,107,0,0.4)', text: '#fff' },
   { key: 'pt-primeira', label: 'Primeira Liga', imgSrc: '/logos/primeira.webp', bg: 'linear-gradient(135deg, rgba(209,10,17,0.75), rgba(120,5,10,0.6))', border: 'rgba(209,10,17,0.6)', shadow: '0 4px 24px rgba(209,10,17,0.4)', text: '#fff' },
   { key: 'fr-1', label: 'Ligue 1', imgSrc: '/logos/ligue1.jpg', bg: 'linear-gradient(135deg, rgba(9,28,62,0.9), rgba(0,10,30,0.75))', border: 'rgba(80,120,180,0.6)', shadow: '0 4px 24px rgba(9,28,62,0.5)', text: '#fff' },
 ];
